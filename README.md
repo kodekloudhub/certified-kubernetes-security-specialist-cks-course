@@ -1,167 +1,50 @@
 # Certified Kubernetes Security Specialist (CKS) Course
 
-These are notes from the [Certified Kubernetes Security Specialist (CKS)](https://kodekloud.com/courses/certified-kubernetes-security-specialist-cks/) hosted on KodeKloud.
+This repository holds extra material for the [Certified Kubernetes Security Specialist (CKS)](https://app.kodekloud.com/learn/course/certified-kubernetes-security-specialist-cks/overview) course on KodeKloud. The course itself does not link to anything here.
 
-Please note that the CKS is an advanced level course. There are concepts within this course where some knowledge is assumed you know, and is not taught in bite-sized pieces. This includes:
+The course is only available with a KodeKloud subscription. It is not published on Udemy.
 
-* You hold a valid (not expired) CKA certificate. You cannot take the exam without it.
-* Any concepts that were taught in the CKA will not necessarily be repeated here, including things like knowing when to edit or replace a running pod. In some lectures and lab solutions, it is assumed that you know these concepts already.</br>On this basis and the fact that you should be reasonably confident with Kubernetes by now, we don't provide lab/mock exam solution walkthrough videos. All lab solutions may be found as text documents in this repo. These solutions also don't always provide detailed explanations as you should be able to see from what is given why it is the correct solution.
-* Reasonable proficiency with Linux, and the standard tools it provides such as `find`, `grep`, `sed`, `cut`, `tr` and the like. If you're not comfortable with these concepts, you should first take our [Linux Basics](https://kodekloud.com/courses/the-linux-basics-course/) course.
-* Proficiency with JSON, YAML, jsonpath and tools like `jq`. If you need a refresher on this, check our [JSONPath](https://kodekloud.com/courses/json-path-quiz/) course.
+## Reporting problems with the course
 
-# Sections
-- [01-Introduction](docs/01-Introduction)
-  - [01-Course-Introduction](docs/01-Introduction/01-Course-Introduction.md)
-  - [02-Exam-Information](docs/01-Introduction/02-Exam-Information.md)
-  - [03-Join-our-Slack-Channel](docs/01-Introduction/03-Join-our-Slack-Channel.md)
+Please report issues and bugs in the course, including its labs, on our [Discord server](https://discord.gg/VAfhT6ZR9E). Don't raise them as issues in this repository.
 
-- [02-Understanding-the-Kubernetes-Attack-Surface](docs/02-Understanding-the-Kubernetes-Attack-Surface)
-  - [01-The-Attack](docs/02-Understanding-the-Kubernetes-Attack-Surface/01-The-Attack.md)
-  - [02-The-4C's-of-Cloud-Native-security](docs/02-Understanding-the-Kubernetes-Attack-Surface/02-The-4C's-of-Cloud-Native-security.md)
+## Course notes
 
-- [03-Cluster-Setup-and-Hardening](docs/03-Cluster-Setup-and-Hardening)
-  - [01-Section-Introduction](docs/03-Cluster-Setup-and-Hardening/01-Section-Introduction.md)
-  - [02-What-are-CIS-Benchmarks](docs/03-Cluster-Setup-and-Hardening/02-What-are-CIS-Benchmarks.md)
-  - [03-Lab-Run-CIS-Benchmark-Assessment-tool-on-Ubuntu](docs/03-Cluster-Setup-and-Hardening/03-Lab-Run-CIS-Benchmark-Assessment-tool-on-Ubuntu.md)
-  - [04-CIS-benchmark-for-Kubernetes](docs/03-Cluster-Setup-and-Hardening/04-CIS-benchmark-for-Kubernetes.md)
-  - [05-Kube-bench](docs/03-Cluster-Setup-and-Hardening/05-Kube-bench.md)
-  - [06-Lab-Kube-bench](docs/03-Cluster-Setup-and-Hardening/06-Lab-Kube-bench.md)
-  - [07-Kubernetes-Security-Primitives](docs/03-Cluster-Setup-and-Hardening/07-Kubernetes-Security-Primitives.md)
-  - [08-Authentication](docs/03-Cluster-Setup-and-Hardening/08-Authentication.md)
-  - [09-Service-Accounts](docs/03-Cluster-Setup-and-Hardening/09-Service-Accounts.md)
-  - [10-Lab-Service-Accounts](docs/03-Cluster-Setup-and-Hardening/10-Lab-Service-Accounts.md)
-  - [11-TLS-Introduction](docs/03-Cluster-Setup-and-Hardening/11-TLS-Introduction.md)
-  - [12-TLS-Basics](docs/03-Cluster-Setup-and-Hardening/12-TLS-Basics.md)
-  - [13-TLS-in-Kubernetes](docs/03-Cluster-Setup-and-Hardening/13-TLS-in-Kubernetes.md)
-  - [14-TLS-in-Kubernetes-Certificate-Creation](docs/03-Cluster-Setup-and-Hardening/14-TLS-in-Kubernetes-Certificate-Creation.md)
-  - [15-View-Certificate-Details](docs/03-Cluster-Setup-and-Hardening/15-View-Certificate-Details.md)
-  - [16-Labs-View-Certificates](docs/03-Cluster-Setup-and-Hardening/16-Labs-View-Certificates.md)
-  - [17-Certificates-API](docs/03-Cluster-Setup-and-Hardening/17-Certificates-API.md)
-  - [18-Labs-Certificates-API](docs/03-Cluster-Setup-and-Hardening/18-Labs-Certificates-API.md)
-  - [19-KubeConfig](docs/03-Cluster-Setup-and-Hardening/19-KubeConfig.md)
-  - [20-Labs-KubeConfig](docs/03-Cluster-Setup-and-Hardening/20-Labs-KubeConfig.md)
-  - [21-API-Groups](docs/03-Cluster-Setup-and-Hardening/21-API-Groups.md)
-  - [22-Authorization](docs/03-Cluster-Setup-and-Hardening/22-Authorization.md)
-  - [23-RBAC](docs/03-Cluster-Setup-and-Hardening/23-RBAC.md)
-  - [24-Labs-RBAC](docs/03-Cluster-Setup-and-Hardening/24-Labs-RBAC.md)
-  - [25-Cluster-Roles-and-Role-Bindings](docs/03-Cluster-Setup-and-Hardening/25-Cluster-Roles-and-Role-Bindings.md)
-  - [26-Labs-Cluster-Roles-and-Role-Bindings](docs/03-Cluster-Setup-and-Hardening/26-Labs-Cluster-Roles-and-Role-Bindings.md)
-  - [27-Kubelet-Security](docs/03-Cluster-Setup-and-Hardening/27-Kubelet-Security.md)
-  - [28-Labs-Kubelet-Security](docs/03-Cluster-Setup-and-Hardening/28-Labs-Kubelet-Security.md)
-  - [29-Kubectl-Proxy-Port-Forward](docs/03-Cluster-Setup-and-Hardening/29-Kubectl-Proxy-Port-Forward.md)
-  - [30-Labs-Kubectl-Proxy-Port-Forward](docs/03-Cluster-Setup-and-Hardening/30-Labs-Kubectl-Proxy-Port-Forward.md)
-  - [31-Kubernetes-Dashboard](docs/03-Cluster-Setup-and-Hardening/31-Kubernetes-Dashboard.md)
-  - [32-Securing-Kubernetes-Dashboard](docs/03-Cluster-Setup-and-Hardening/32-Securing-Kubernetes-Dashboard.md)
-  - [33-Labs-Securing-Kubernetes-Dashboard](docs/03-Cluster-Setup-and-Hardening/33-Labs-Securing-Kubernetes-Dashboard.md)
-  - [34-Verify-platform-binaries-before-deploying](docs/03-Cluster-Setup-and-Hardening/34-Verify-platform-binaries-before-deploying.md)
-  - [35-Labs-Verify-platform-binaries-before-deploying](docs/03-Cluster-Setup-and-Hardening/35-Labs-Verify-platform-binaries-before-deploying.md)
-  - [36-Kubernetes-Software-Versions](docs/03-Cluster-Setup-and-Hardening/36-Kubernetes-Software-Versions.md)
-  - [37-Cluster-Upgrade-Process](docs/03-Cluster-Setup-and-Hardening/37-Cluster-Upgrade-Process.md)
-  - [38-Demo-Cluster-Upgrade-Process](docs/03-Cluster-Setup-and-Hardening/38-Demo-Cluster-Upgrade-Process.md)
-  - [39-Labs-Cluster-Upgrade-Process](docs/03-Cluster-Setup-and-Hardening/39-Labs-Cluster-Upgrade-Process.md)
-  - [40-Network-Policy](docs/03-Cluster-Setup-and-Hardening/40-Network-Policy.md)
-  - [41-Developing-Network-Policies](docs/03-Cluster-Setup-and-Hardening/41-Developing-Network-Policies.md)
-  - [42-Labs-Network-Policies](docs/03-Cluster-Setup-and-Hardening/42-Labs-Network-Policies.md)
-  - [43-Ingress](docs/03-Cluster-Setup-and-Hardening/43-Ingress.md)
-  - [44-Labs-Ingress-1](docs/03-Cluster-Setup-and-Hardening/44-Labs-Ingress-1.md)
-  - [45-Ingress-Annotations-and-rewrite-target](docs/03-Cluster-Setup-and-Hardening/45-Ingress-Annotations-and-rewrite-target.md)
-  - [46-Labs-Ingress-2](docs/03-Cluster-Setup-and-Hardening/46-Labs-Ingress-2.md)
-  - [47-Docker-Service-Configuration](docs/03-Cluster-Setup-and-Hardening/47-Docker-Service-Configuration.md)
-  - [48-Docker-Securing-the-Daemon](docs/03-Cluster-Setup-and-Hardening/48-Docker-Securing-the-Daemon.md)
-  - [49-Cipher-Suites](./docs/03-Cluster-Setup-and-Hardening/49-Cipher-Suites.md)
+The course notes are now kept on our Notes site:
 
-- [04-System-Hardening](docs/04-System-Hardening)
-  - [01-Section-Introduction](docs/04-System-Hardening/01-Section-Introduction.md)
-  - [02-Least-Privilege-Principle](docs/04-System-Hardening/02-Least-Privilege-Principle.md)
-  - [03-Minimize-host-OS-footprint-Intro](docs/04-System-Hardening/03-Minimize-host-OS-footprint-Intro.md)
-  - [04-Limit-Node-Access](docs/04-System-Hardening/04-Limit-Node-Access.md)
-  - [05-lab-Limit-Node-Access](docs/04-System-Hardening/05-lab-Limit-Node-Access.md)
-  - [06-SSH-Hardening](docs/04-System-Hardening/06-SSH-Hardening.md)
-  - [07-Privilege-Escalation-in-Linux](docs/04-System-Hardening/07-Privilege-Escalation-in-Linux.md)
-  - [08-Lab-SSH-Hardening-and-sudo](docs/04-System-Hardening/08-Lab-SSH-Hardening-and-sudo.md)
-  - [09-Remove-Obsolete-Packages-and-Services](docs/04-System-Hardening/09-Remove-Obsolete-Packages-and-Services.md)
-  - [10-Restrict-Kernel-Modules](docs/04-System-Hardening/10-Restrict-Kernel-Modules.md)
-  - [11-Identify-and-Disable-Open-Ports](docs/04-System-Hardening/11-Identify-and-Disable-Open-Ports.md)
-  - [12-Lab-Identify-open-ports,-remove-packages-services](docs/04-System-Hardening/12-Lab-Identify-open-ports,-remove-packages-services.md)
-  - [13-Minimize-IAM-roles](docs/04-System-Hardening/13-Minimize-IAM-roles.md)
-  - [14-Minimize-external-access-to-the-network](docs/04-System-Hardening/14-Minimize-external-access-to-the-network.md)
-  - [15-UFW-Firewall-Basics](docs/04-System-Hardening/15-UFW-Firewall-Basics.md)
-  - [16-Lab-UFW-Firewall-Basics](docs/04-System-Hardening/16-Lab-UFW-Firewall-Basics.md)
-  - [17-Linux-Syscalls](docs/04-System-Hardening/17-Linux-Syscalls.md)
-  - [18-AquaSecTracee](docs/04-System-Hardening/18-AquaSecTracee.md)
-  - [19-Restrict-syscalls-using-seccomp](docs/04-System-Hardening/19-Restrict-syscalls-using-seccomp.md)
-  - [20-Implement-Seccomp-in-Kubernetes](docs/04-System-Hardening/20-Implement-Seccomp-in-Kubernetes.md)
-  - [21-Lab-Seccomp](docs/04-System-Hardening/21-Lab-Seccomp.md)
-  - [22-AppArmor](docs/04-System-Hardening/22-AppArmor.md)
-  - [23-Creating-AppArmor-Profiles](docs/04-System-Hardening/23-Creating-AppArmor-Profiles.md)
-  - [24-AppArmor-in-Kubernetes](docs/04-System-Hardening/24-AppArmor-in-Kubernetes.md)
-  - [25-Linux-Capabilities](docs/04-System-Hardening/25-Linux-Capabilities.md)
-  - [26-Lab-AppArmor](docs/04-System-Hardening/26-Lab-AppArmor.md)
+👉 [Certified Kubernetes Security Specialist (CKS) notes](https://notes.kodekloud.com/docs/Certified-Kubernetes-Security-Specialist-CKS)
 
-- [05-Minimize-Microservice-Vulnerabilities](docs/05-Minimize-Microservice-Vulnerabilities)
-  - [01-Section-Introduction](docs/05-Minimize-Microservice-Vulnerabilities/01-Section-Introduction.md)
-  - [02-Security-Contexts](docs/05-Minimize-Microservice-Vulnerabilities/02-Security-Contexts.md)
-  - [03-Labs-Security-Contexts](docs/05-Minimize-Microservice-Vulnerabilities/03-Labs-Security-Contexts.md)
-  - [04-Admission-Controllers](docs/05-Minimize-Microservice-Vulnerabilities/04-Admission-Controllers.md)
-  - [05-Labs-Admission-Controllers](docs/05-Minimize-Microservice-Vulnerabilities/05-Labs-Admission-Controllers.md)
-  - [06-Validating-and-Mutating-Admission-Controllers](docs/05-Minimize-Microservice-Vulnerabilities/06-Validating-and-Mutating-Admission-Controllers.md)
-  - [07-Labs-Validating-and-Mutating-Admission-Controllers](docs/05-Minimize-Microservice-Vulnerabilities/07-Labs-Validating-and-Mutating-Admission-Controllers.md)
-  - [08-Pod-Security-Policies](docs/05-Minimize-Microservice-Vulnerabilities/08-Pod-Security-Policies.md)
-  - [09-Pod-Security-Admission-And-Pod-Security-Standards](docs/05-Minimize-Microservice-Vulnerabilities/09-PSA-and-PSS.md)
-  - [10-Undersanding-Pod-Security-Policy](docs/05-Minimize-Microservice-Vulnerabilities/10-Understanding-PSP.md)
-  - [11-Labs-Pod-Security-Admission](docs/05-Minimize-Microservice-Vulnerabilities/11-Labs-PSA.md)
-  - [12-OPA-in-Kubernetes](docs/05-Minimize-Microservice-Vulnerabilities/12-Open-Policy-Agent-(OPA).md)
-  - [13-Labs-OPA-in-Kubernetes](docs/05-Minimize-Microservice-Vulnerabilities/13-Labs-OPA.md)
-  - [14-OPA-Gatekeeper-in-Kubernetes](docs/05-Minimize-Microservice-Vulnerabilities/14-OPA-Gatekeeper-in-Kubernetes.md)
-  - [15-Labs-OPA-Gatekeeper](./docs/05-Minimize-Microservice-Vulnerabilities/15-Labs-OPA-in-Kubernetes.md)
-  - [16-Manage-Kubernetes-secrets](docs/05-Minimize-Microservice-Vulnerabilities/16-Manage-Kubernetes-secrets.md)
-  - [17-Lab-Manage-Kubernetes-secrets](docs/05-Minimize-Microservice-Vulnerabilities/17-Lab-Manage-Kubernetes-secrets.md)
-  - [18-Container-Sandboxing](docs/05-Minimize-Microservice-Vulnerabilities/18-Container-Sandboxing.md)
-  - [19-gVisor](docs/05-Minimize-Microservice-Vulnerabilities/19-gVisor.md)
-  - [20-kata-Containers](docs/05-Minimize-Microservice-Vulnerabilities/20-kata-Containers.md)
-  - [21-Runtime-Classes](docs/05-Minimize-Microservice-Vulnerabilities/21-Runtime-Classes.md)
-  - [22-Using-Runtimes-in-Kubernetes](docs/05-Minimize-Microservice-Vulnerabilities/22-Using-Runtimes-in-Kubernetes.md)
-  - [23-Lab-Using-Runtimes-in-Kubernetes](docs/05-Minimize-Microservice-Vulnerabilities/23-Lab-Using-Runtimes-in-Kubernetes.md)
-  - [24-One-way-SSL-vs-Mutual-SSL](docs/05-Minimize-Microservice-Vulnerabilities/24-One-way-SSL-vs-Mutual-SSL.md)
-  - [25-Implement-pod-to-pod-encryption-by-use-of-mTLS](docs/05-Minimize-Microservice-Vulnerabilities/25-Implement-pod-to-pod-encryption-by-use-of-mTLS.md)
+The notes that used to be in this repository have been removed. Use the Notes site for the current version.
 
+## Exam practice
 
-- [06-Supply-Chain-Security](docs/06-Supply-Chain-Security)
-  - [01-Section-Introduction](docs/06-Supply-Chain-Security/01-Section-Introduction.md)
-  - [02-Minimize-base-image-footprint](docs/06-Supply-Chain-Security/02-Minimize-base-image-footprint.md)
-  - [03-Image-Security](docs/06-Supply-Chain-Security/03-Image-Security.md)
-  - [04-Labs-Image-Security](docs/06-Supply-Chain-Security/04-Labs-Image-Security.md)
-  - [05-Whitelist-Allowed-Registries-Image-Policy-Webhook](docs/06-Supply-Chain-Security/05-Whitelist-Allowed-Registries-Image-Policy-Webhook.md)
-  - [06-Labs-Whitelist-Allowed-Registries-ImagePolicyWebhook](docs/06-Supply-Chain-Security/06-Labs-Whitelist-Allowed-Registries-ImagePolicyWebhook.md)
-  - [07-Use-static-analysis-of-user-workloads](docs/06-Supply-Chain-Security/07-Use-static-analysis-of-user-workloads.md)
-  - [08-Labs-kubesec](docs/06-Supply-Chain-Security/08-Labs-kubesec.md)
-  - [09-Scan-images-for-known-vulnerabilities-(Trivy)](docs/06-Supply-Chain-Security/09-Scan-images-for-known-vulnerabilities-(Trivy).md)
-  - [10-Labs-Trivy](docs/06-Supply-Chain-Security/10-Labs-Trivy.md)
+When you have finished the course, test yourself with the [Ultimate Certified Kubernetes Security Specialist (CKS) Mock Exam Series](https://app.kodekloud.com/learn/course/ultimate-certified-kubernetes-security-specialist-cks-mock-exam-series/overview).
 
+## Before you start
 
-- [07-Monitoring,-Logging-and-Runtime-Security](docs/07-Monitoring,-Logging-and-Runtime-Security)
-  - [01-Section-Introduction](docs/07-Monitoring,-Logging-and-Runtime-Security/01-Section-Introduction.md)
-  - [02-Perform-behavioral-analytics-of-syscall-process](docs/07-Monitoring,-Logging-and-Runtime-Security/02-Perform-behavioral-analytics-of-syscall-process.md)
-  - [03-Falco-Overview-and-Installation](docs/07-Monitoring,-Logging-and-Runtime-Security/03-Falco-Overview-and-Installation.md)
-  - [04-Use-Falco-to-Detect-Threats](docs/07-Monitoring,-Logging-and-Runtime-Security/04-Use-Falco-to-Detect-Threats.md)
-  - [05-Falco-Configuration-Files](docs/07-Monitoring,-Logging-and-Runtime-Security/05-Falco-Configuration-Files.md)
-  - [06-Labs-Use-Falco-to-detect-threats](docs/07-Monitoring,-Logging-and-Runtime-Security/06-Labs-Use-Falco-to-detect-threats.md)
-  - [07-Mutable-vs-Immutable-Infrastructure-Mutable-vs-Immutable-Infrastructure](docs/07-Monitoring,-Logging-and-Runtime-Security/07-Mutable-vs-Immutable-Infrastructure-Mutable-vs-Immutable-Infrastructure.md)
-  - [08-Ensure-Immutability-of-Containers-at-Runtime](docs/07-Monitoring,-Logging-and-Runtime-Security/08-Ensure-Immutability-of-Containers-at-Runtime.md)
-  - [09-Lab-Ensure-Immutability-of-Containers-at-Runtime](docs/07-Monitoring,-Logging-and-Runtime-Security/09-Lab-Ensure-Immutability-of-Containers-at-Runtime.md)
-  - [10-Use-Audit-Logs-to-monitor-access](docs/07-Monitoring,-Logging-and-Runtime-Security/10-Use-Audit-Logs-to-monitor-access.md)
-  - [11-Labs-Use-Audit-Logs-to-monitor-access](docs/07-Monitoring,-Logging-and-Runtime-Security/11-Labs-Use-Audit-Logs-to-monitor-access.md)
+CKS is an advanced course. Some knowledge is assumed and is not taught step by step:
 
+* **The CKA exam.** The Linux Foundation says that CKS candidates [must have taken and passed the Certified Kubernetes Administrator (CKA) exam before attempting the CKS exam](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/). Read the Linux Foundation's current [CKS page](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) and [FAQ](https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks) before you book.
+* **What the CKA teaches.** Concepts from the CKA are not always repeated here, for example knowing when to edit a running pod and when to replace it. Some lectures and lab solutions assume you already know them.</br>For this reason, and because you should be fairly confident with Kubernetes by now, we don't provide video walkthroughs of the lab and mock exam solutions. Solutions don't always explain each step, because you should be able to see from what is given why it is correct.
+* **Linux.** You need to be reasonably good with Linux and its standard tools, such as `find`, `grep`, `sed`, `cut` and `tr`. If you're not comfortable with these, take our [Linux Basics](https://app.kodekloud.com/learn/course/the-linux-basics-course/overview) course first.
+* **JSON and YAML.** You need to be good with JSON, YAML, JSONPath and tools like `jq`. For a refresher, see our [JSONPath](https://app.kodekloud.com/learn/course/json-path-test-free-course/overview) course.
 
-- [08-Mock-Exams](docs/08-Mock-Exams)
-  - [01-Mock-Exams-Introduction](docs/08-Mock-Exams/01-Security-Section-Introduction.md)
-  - [02-Mock-Exam-1](docs/08-Mock-Exams/02-Mock-Exam-1.md)
-  - [03-Mock-Exam-2](docs/08-Mock-Exams/03-Mock-Exam-2.md)
-  - [04-Mock-Exam-3](docs/08-Mock-Exams/04-Mock-Exam-3.md)
+## About the exam
 
-- [09-CKS-Challenges](docs/09-cks-challenges/README.md)
-  - [01-Challenge-1](docs/09-cks-challenges/01-challenge-1.md)
-  - [02-Challenge-2](docs/09-cks-challenges/02-challenge-2.md)
-  - [03-Challenge-3](docs/09-cks-challenges/03-challenge-3.md)
-  - [04-Challenge-4](./docs/09-cks-challenges/04-challenge-4.md)
+As stated by the Linux Foundation when this page was last updated (December 2026):
 
+* It is an online, proctored, performance-based exam. You solve 15 to 20 tasks at a command line in a running Kubernetes cluster.
+* You have 2 hours.
+* You need 67% or more to pass.
+* The exam includes one free retake and two attempts on the exam simulator. The simulator is not included in the exam-only (SINGLE) registrations.
+* The certification is valid for 2 years. You have 12 months from purchase to schedule and take the exam.
+
+These details change. Always check the [Linux Foundation's CKS page](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) for the current rules.
+
+## Contents
+
+- [01-CKS-Challenges](docs/01-cks-challenges/README.md)
+  - [01-Challenge-1](docs/01-cks-challenges/01-challenge-1.md)
+  - [02-Challenge-2](docs/01-cks-challenges/02-challenge-2.md)
+  - [03-Challenge-3](docs/01-cks-challenges/03-challenge-3.md)
+  - [04-Challenge-4](docs/01-cks-challenges/04-challenge-4.md)
