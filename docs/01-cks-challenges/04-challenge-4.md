@@ -1,6 +1,6 @@
 # CKS Challenge 4
 
-[Take me to the lab!](https://learn.kodekloud.com/user/courses/cks-challenges/module/624cd49b-715f-45e8-9959-372425b771a6/lesson/ffb3a135-7fa7-4233-9f00-42618d3f14f9)
+[Take me to the lab!](https://app.kodekloud.com/learn/course/cks-challenges/module/624cd49b-715f-45e8-9959-372425b771a6/lesson/ffb3a135-7fa7-4233-9f00-42618d3f14f9)
 
 Please note that the competition status for CKS Challenges is ended. Please do not submit a solution. It will not be scored.
 
@@ -26,11 +26,19 @@ Do the tasks in this order
     <details>
     <summary>Reveal</summary>
 
-    The `Deployment` icon in `citadel` namespace yields the following information:
+    The `rb` (RoleBinding) icon in the `citadel` namespace yields the following information. The `role` icon says much the same about the role.
 
-    > Delete the rolebinding causing the constant deletion and creation of the `configmaps` and `pods` in this namespace.
+    > Delete the rolebinding causing the constant deletion and creation of the configmaps and pods in this namespace.
 
-    So, this identifies the objects we need to audit in the next task.
+    So, this identifies the objects we need to audit in the next task: `pods` and `configmaps`.
+
+    You can also confirm this for yourself. List the objects in `citadel`, wait a minute, and list them again. The pod and the configmap have been re-created (their `AGE` has reset), but the service has not:
+
+    ```bash
+    kubectl get pods,configmaps,services -n citadel
+    sleep 60
+    kubectl get pods,configmaps,services -n citadel
+    ```
 
     </details>
     </details>
@@ -39,7 +47,7 @@ Do the tasks in this order
     <summary>Auditing/audit-log</summary>
 
     * The audit policy file should be stored at `/etc/kubernetes/audit-policy.yaml`
-    * Create a single rule in the audit policy that will record events for the two objects depicting abnormal behaviour in the `citadel` namespace. This rule should however be applied to all three namespaces shown in the diagram at a `metadata` level. Omit the `RequestReceived` stage.
+    * Create a single rule in the audit policy that will record events for the two object types that are constantly being deleted and re-created (the abnormal behaviour) in the `citadel` namespace. This rule should however be applied to all three namespaces shown in the diagram at a `metadata` level. Omit the `RequestReceived` stage.
     * Use a volume called `audit` that will mount only the file `/etc/kubernetes/audit-policy.yaml` from the controlplane inside the api server pod in a read only mode.
     * `audit-log-path set` to `/var/log/kubernetes/audit/audit.log`
 
@@ -102,7 +110,7 @@ Do the tasks in this order
                 ```yaml
                     volumeMounts:
                     - name: audit-log
-                      mountPath: var/log/kubernetes/audit/
+                      mountPath: /var/log/kubernetes/audit/
                       readOnly: false
                     - name: audit
                       mountPath: /etc/kubernetes/audit-policy.yaml
@@ -117,10 +125,19 @@ Do the tasks in this order
     <summary>Falco</summary>
 
 
-    * Install the 'falco' utility version 0.33.1 on the controlplane node and start it as a systemd service
+    * Install the 'falco' utility version 0.33.1 (do not upgrade to a newer release) on the controlplane node and start it as a systemd service
 
     <details>
     <summary>Reveal</summary>
+
+    In the current version of the lab, falco 0.33.1 is already installed. Check with
+
+    ```bash
+    falco --version
+    systemctl status falco
+    ```
+
+    If it is not installed, install it like this:
 
     ```bash
     # Update apt indexes
@@ -199,15 +216,27 @@ Do the tasks in this order
             grep -i package /opt/falco.log
             ```
 
-            Output:
+            Output (the timestamp, pid and container ID will be different for you):
 
             ```
-            19:23:46.797259642: Error Package management process launched in container (user=root user_loginuid=-1 command=apt install nginx container_id=55e02f53cced container_name=k8s_eden-software2_eden-software2_eden-prime_78092ae9-37b6-4a37-b01f-8b63c9598aa2_0 image=ubuntu:latest)
+            15:27:26.339623080: Error Package management process launched in container (user=<NA> user_loginuid=-1 command=apt install nginx pid=12317 container_id=6f8732312c05 container_name=<NA> image=<NA>:<NA>)
             ```
 
         1. Identify pod
 
-            From the output (`container_name=`), we can determine
+            In the current version of the lab, falco does not show the container name (`container_name=<NA>`), so we can't read the pod from the log line. We do have the container ID, so we can ask the container runtime which pod that container belongs to. Use the `container_id` from your own output:
+
+            ```bash
+            crictl inspect 6f8732312c05 | jq -r '.status.labels | ."io.kubernetes.pod.namespace" + "," + ."io.kubernetes.pod.name"'
+            ```
+
+            Output:
+
+            ```
+            eden-prime,eden-software2
+            ```
+
+            So we can determine
 
             * Namespace is `eden-prime`
             * Pod name is `eden-software2`
@@ -411,11 +440,14 @@ reason=$(echo $log_event | jq -r '.annotations."authorization.k8s.io/reason"')
 binding=$(echo $reason | grep -Eo 'RoleBinding "[^"]+' | cut -d '"' -f 2)
 role=$(echo $reason | grep -Eo 'Role "[^"]+' | cut -d '"' -f 2)
 
+# The binding is reported as name/namespace - keep only the name
+binding=$(echo $binding | cut -d '/' -f 1)
+
 echo "${user},${role},${binding}" > /opt/blacklist_users
 
 # delete role and binding
 kubectl delete role -n citadel $role
-kubectl delete rolebinding -n citadel $(echo $binding | cut -d '/' -f 1)
+kubectl delete rolebinding -n citadel $binding
 
 end_time=$(date '+%s')
 duration=$(( end_time - start_time ))
